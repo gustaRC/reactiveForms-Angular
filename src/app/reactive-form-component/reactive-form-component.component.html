@@ -1,0 +1,32 @@
+<p>reactive-form-component works!</p>
+<form [formGroup]="cadastroForm" (ngSubmit)="submitForm()" #formID="ngForm">
+
+  <label>
+    <input type="text" formControlName="nome" placeholder="Nome">
+    <span class="alert" *ngIf="cadastroForm.get('nome')?.errors && (cadastroForm.get('nome')?.touched || cadastroForm.get('nome')?.dirty)">
+      Está faltando algo!
+    </span>
+    <span class="sucess" *ngIf="cadastroForm.get('nome')?.valid">
+      Valido!
+    </span>
+  </label>
+
+  <br>
+
+  <label>
+    <input type="text" formControlName="sobrenome" placeholder="Sobrenome">
+    <span class="alert" *ngIf="cadastroForm.get('sobrenome')?.errors && (cadastroForm.get('sobrenome')?.touched || cadastroForm.get('sobrenome')?.dirty)">
+      Está faltando caracteres! ({{cadastroForm.get('sobrenome')?.errors?.['minlength']?.actualLength}}/{{cadastroForm.get('sobrenome')?.errors?.['minlength']?.requiredLength}})
+    </span>
+    <span class="sucess" *ngIf="cadastroForm.get('sobrenome')?.valid">
+      Valido!
+    </span>
+  </label>
+
+  <!-- {{cadastroForm.get('sobrenome')?.errors | json}} -->
+
+  <br>
+  <p>Você tem certeza que seu nome é: {{cadastroForm.get('nome')?.value}} {{cadastroForm.get('sobrenome')?.value}}</p>
+
+  <button [disabled]="cadastroForm.invalid">Sim, desejo enviar!</button>
+</form>
